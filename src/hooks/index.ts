@@ -276,6 +276,7 @@ export const useClearConversation = () =>
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ conversationId }),
+        
       })
 
       if (!res.ok) {

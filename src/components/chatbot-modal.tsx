@@ -32,7 +32,7 @@ const QUICK_ACTIONS = [
 ]
 
 export default function ChatbotModal({ conversationId, initialMessages }: ChatbotModalProps) {
-  const { isOpen, close } = useChatbotStore()
+  const { isOpen, close,open,toggle } = useChatbotStore()
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [inputValue, setInputValue] = useState("")
   const [isTyping, setIsTyping] = useState(false)

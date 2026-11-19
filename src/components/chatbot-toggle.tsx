@@ -12,17 +12,17 @@ type ChatProps = {
 }
 
 export default function ChatbotToggle({ conversationId, initialMessages }: ChatProps) {
-  const { isOpen, toggle } = useChatbotStore()
+  const { isOpen, toggle,open,close } = useChatbotStore()
 
   return (
     <>
       {/* Floating Chat Button */}
       <div className="fixed bottom-6 right-6 z-[9999]">
         <Button
-          onClick={toggle}
+          onClick={open}
           className={`h-14 w-14 rounded-full shadow-lg transition-all duration-300 hover:scale-105 ${
             isOpen
-              ? "bg-red-500 hover:bg-red-600"
+              ? "hidden"
               : "bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
           }`}
           size="icon"
@@ -49,6 +49,7 @@ export default function ChatbotToggle({ conversationId, initialMessages }: ChatP
       <ChatbotModal
         conversationId={conversationId}
         initialMessages={initialMessages}
+    
       />
     </>
   )
